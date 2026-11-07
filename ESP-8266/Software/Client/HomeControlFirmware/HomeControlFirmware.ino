@@ -13,9 +13,10 @@
  * 
  * unit=1&load=0&temperature=20&debugOn=1
  * 
- * Select 
+ * Tools → Board → Boards Manager and install esp8266 by ESP8266 Community
+ * Then select 
  * 
- *   Board: WeMos D1 R1 
+ *   Board: LOLIN(WeMos) D1 R1 
  * 
  * to compile.
  * 

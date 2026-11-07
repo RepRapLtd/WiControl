@@ -28,7 +28,8 @@
 // Debugging
 
 ini_set('display_errors', 'On');
-error_reporting(E_ALL | E_STRICT);
+//error_reporting(E_ALL | E_STRICT);
+error_reporting(E_ALL & ~E_WARNING & ~E_NOTICE);
 $debug = false;
 
 // Append debugging info to this string
@@ -230,7 +231,13 @@ include 'globals.php';
 // Get the query sring from the HTTP request.
 // This should be: GET http://currentServer/pageRoot/page/?unit=xx&load=yy[&debugOn=1]
 
-parse_str($_SERVER['QUERY_STRING']);
+//parse_str($_SERVER['QUERY_STRING']);
+
+parse_str($_SERVER['QUERY_STRING'], $params);
+
+$unit    = $params['unit'] ?? null;
+$load    = $params['load'] ?? null;
+$debugOn = $params['debugOn'] ?? null;
 
 if(!strlen($unit) || !strlen($load))
 	exit('ERROR - $unit or $load undefined');
@@ -251,4 +258,3 @@ if($debug)
 
 ?></body>
 </html>
-
