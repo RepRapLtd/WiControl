@@ -71,7 +71,8 @@ long seconds;
 
 ESP8266WiFiMulti WiFiMulti;
 
-WiFiClient wifiClient;
+//WiFiClient wifiClient;
+BearSSL::WiFiClientSecure wifiClient;
 
 Load load2(2, outputPins[2]);
 Load load1(1, outputPins[1]);
@@ -392,7 +393,7 @@ String Temperature()
 
 void ComposeQuery(Load* load)
 {
-  message = "http://";
+  message = "https://";
   message.concat(currentServer);
   message.concat(pageRoot);
   message.concat(page);
@@ -854,8 +855,11 @@ void Load::ActIfItsTime()
        Serial.println(message);
      }
      
+     //http.begin(wifiClient, message);
+
+     wifiClient.setInsecure();
      http.begin(wifiClient, message);
-        
+       
      // start connection and send HTTP header
         
      int httpCode = http.GET();
